@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>數學小口訣影片</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      .slide-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="49.44"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Audio Track -->
+      <audio id="bg-audio" src="assets/立方體積圓圈.mp3" data-start="0" data-duration="49.44" data-track-index="3"></audio>
+
+      <!-- Slides with alternating tracks for overlap/crossfade -->
+      <img id="slide1" class="slide-img clip" src="assets/01.png" data-start="0" data-duration="8.74" data-track-index="1" />
+      <img id="slide2" class="slide-img clip" src="assets/02.png" data-start="8.24" data-duration="8.74" data-track-index="2" />
+      <img id="slide3" class="slide-img clip" src="assets/03.png" data-start="16.48" data-duration="8.74" data-track-index="1" />
+      <img id="slide4" class="slide-img clip" src="assets/04.png" data-start="24.72" data-duration="8.74" data-track-index="2" />
+      <img id="slide5" class="slide-img clip" src="assets/05.png" data-start="32.96" data-duration="8.74" data-track-index="1" />
+      <img id="slide6" class="slide-img clip" src="assets/06.png" data-start="41.20" data-duration="8.24" data-track-index="2" />
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // GSAP crossfade and zoom transition timeline
+      // Slide 1
+      tl.fromTo("#slide1", { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.5 }, 0);
+      tl.to("#slide1", { opacity: 0, duration: 0.5 }, 8.24);
+
+      // Slide 2
+      tl.fromTo("#slide2", { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.5 }, 8.24);
+      tl.to("#slide2", { opacity: 0, duration: 0.5 }, 16.48);
+
+      // Slide 3
+      tl.fromTo("#slide3", { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.5 }, 16.48);
+      tl.to("#slide3", { opacity: 0, duration: 0.5 }, 24.72);
+
+      // Slide 4
+      tl.fromTo("#slide4", { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.5 }, 24.72);
+      tl.to("#slide4", { opacity: 0, duration: 0.5 }, 32.96);
+
+      // Slide 5
+      tl.fromTo("#slide5", { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.5 }, 32.96);
+      tl.to("#slide5", { opacity: 0, duration: 0.5 }, 41.20);
+
+      // Slide 6
+      tl.fromTo("#slide6", { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.5 }, 41.20);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
